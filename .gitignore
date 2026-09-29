@@ -59,12 +59,16 @@ build/cfl_league_*.json
 build/_tsdb_cache.json
 .workbuddy/
 
-# PyInstaller 打包中间产物
+# PyInstaller 打包中间产物（按版本号命名的工作目录 / 产物目录）
 build/_pyi_work2/
 build/_pyi_spec2/
 build/dist_new/
+build/_pyi_work_v*/
+build/_pyi_spec_v*/
+build/dist_v*/
 
-# PyInstaller 打包中间产物
-build/_pyi_work2/
-build/_pyi_spec2/
-build/dist_new/
+# 临时产物：语法提取、构建日志、基准哈希
+build/_syn*.js
+build/_*.log
+build/_v*_ref_hash.txt
+build/_push.log
