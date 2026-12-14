@@ -1,0 +1,1343 @@
+{
+ "meta": {
+  "generator": "build/data/build_snapshot_intl.mjs",
+  "snapshotDate": "2025（dump saison_id=2025）",
+  "rule": "只看该队德转名单里有没有同位置（细分）+ 年龄±1 的球员；某队完全无候选说明与 dump 赛季不符，但 dump 早于游戏快照，可能是转会而非错误；两队都有候选不足以删人",
+  "manualReview": {
+   "file": "build/data/adjudications_manual.json",
+   "reviewDate": "2026-12-11",
+   "reviewed": 4,
+   "verdicts": {
+    "duplicate": "同一位置+同一年龄+同一身价出现在两个俱乐部 —— 同一条记录被复制到两队，是真正的数据 bug",
+    "stale": "该队记录已过期（球员已退役或已离队）",
+    "homonym": "同名不同人（身价不同、位置或年龄不同），均为真实存在的球员，保留",
+    "unverified": "未找到证据，需继续查"
+   }
+  }
+ },
+ "names": {
+  "丁科·霍尔卡斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "拉斯帕尔马斯",
+     "lg": "ESP2",
+     "pos": "GK",
+     "age": 27,
+     "candidates": null
+    },
+    {
+     "club": "华斯尔",
+     "lg": "UAE",
+     "pos": "GK",
+     "age": 27,
+     "candidates": null
+    }
+   ]
+  },
+  "伊塔洛·巴尔加斯": {
+   "verdict": "unverified",
+   "keep": [
+    "沙佩科恩斯"
+   ],
+   "drop": [
+    "全北现代"
+   ],
+   "occurrences": [
+    {
+     "club": "沙佩科恩斯",
+     "lg": "BRA2",
+     "pos": "LW",
+     "age": 23,
+     "candidates": [
+      "Italo Vargas/Attack - Left Winger/23"
+     ]
+    },
+    {
+     "club": "全北现代",
+     "lg": "K1",
+     "pos": "LW",
+     "age": 23,
+     "candidates": []
+    }
+   ],
+   "autoVerdict": "suspicious",
+   "review": {
+    "verdict": "unverified",
+    "current": null,
+    "reason": "两条记录身价不同（沙佩科恩斯 100 万欧 vs 全北现代 60 万欧），不可能是同一条记录复制。沙佩科恩斯那条与德转 dump 一致（Italo Vargas，Attack - Left Winger，23 岁）。全北现代那条在全北 2026 赛季公开转会名单中查无此人，需继续核实。",
+    "evidence": [
+     {
+      "date": "2025-12-26",
+      "source": "https://en.wikipedia.org/wiki/2026_Jeonbuk_Hyundai_Motors_season",
+      "note": "2026 全北现代赛季引援名单中未见 Italo Vargas"
+     }
+    ]
+   }
+  },
+  "伊德里萨·盖耶": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "埃弗顿",
+     "lg": "EPL",
+     "pos": "CDM",
+     "age": 36,
+     "candidates": [
+      "Idrissa Gueye/Midfield - Defensive Midfield/36"
+     ]
+    },
+    {
+     "club": "梅斯",
+     "lg": "FRA2",
+     "pos": "ST",
+     "age": 19,
+     "candidates": [
+      "Nathan Mbala/Attack - Centre-Forward/18",
+      "Idrissa Gueye/Attack - Centre-Forward/19",
+      "Joseph Mangondo/Attack - Centre-Forward/20"
+     ]
+    }
+   ]
+  },
+  "佩德罗·恩里克": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "达曼协作",
+     "lg": "SAU",
+     "pos": "CB",
+     "age": 30,
+     "candidates": null
+    },
+    {
+     "club": "塞阿拉",
+     "lg": "BRA2",
+     "pos": "RW",
+     "age": 36,
+     "candidates": null
+    }
+   ]
+  },
+  "刘洋": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "山东泰山",
+     "lg": "CSL",
+     "pos": "LB",
+     "age": 31,
+     "candidates": null
+    },
+    {
+     "club": "宁波队",
+     "lg": "CL1",
+     "pos": "CB",
+     "age": 35,
+     "candidates": null
+    }
+   ]
+  },
+  "努诺·桑托斯": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "里斯本竞技",
+     "lg": "LIGA_PT",
+     "pos": "LB",
+     "age": 31,
+     "candidates": [
+      "Matheus Reis/Defender - Left-Back/31",
+      "Nuno Santos/Defender - Left-Back/31"
+     ]
+    },
+    {
+     "club": "吉马良斯",
+     "lg": "LIGA_PT",
+     "pos": "CAM",
+     "age": 27,
+     "candidates": [
+      "Nuno Santos/Midfield - Attacking Midfield/27"
+     ]
+    }
+   ]
+  },
+  "卢安": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "圣保罗",
+     "lg": "BRA",
+     "pos": "CDM",
+     "age": 27,
+     "candidates": [
+      "Luan/Midfield - Defensive Midfield/27"
+     ]
+    },
+    {
+     "club": "托卢卡",
+     "lg": "LIGA_MX",
+     "pos": "CB",
+     "age": 33,
+     "candidates": [
+      "Antonio Briseño/Defender - Centre-Back/32",
+      "Luan/Defender - Centre-Back/33"
+     ]
+    }
+   ]
+  },
+  "卢康": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "重庆铜梁龙",
+     "lg": "CSL",
+     "pos": "CB",
+     "age": 30,
+     "candidates": null
+    },
+    {
+     "club": "冈山绿雉",
+     "lg": "J2",
+     "pos": "ST",
+     "age": 30,
+     "candidates": null
+    }
+   ]
+  },
+  "古斯塔沃": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "河南队",
+     "lg": "CSL",
+     "pos": "ST",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "纳斯尔",
+     "lg": "UAE",
+     "pos": "CB",
+     "age": 26,
+     "candidates": null
+    }
+   ]
+  },
+  "吉·拉莫斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "北京国安",
+     "lg": "CSL",
+     "pos": "CB",
+     "age": 29,
+     "candidates": null
+    },
+    {
+     "club": "汉堡",
+     "lg": "GER2",
+     "pos": "CB",
+     "age": 28,
+     "candidates": null
+    }
+   ]
+  },
+  "吴俊杰": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "长春亚泰",
+     "lg": "CL1",
+     "pos": "CB",
+     "age": 23,
+     "candidates": null
+    },
+    {
+     "club": "苏州东吴",
+     "lg": "CL1",
+     "pos": "CAM",
+     "age": 24,
+     "candidates": null
+    }
+   ]
+  },
+  "图塔": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "法兰克福",
+     "lg": "BUNDESLIGA",
+     "pos": "CB",
+     "age": 27,
+     "candidates": null
+    },
+    {
+     "club": "杜海勒",
+     "lg": "QAT",
+     "pos": "CB",
+     "age": 27,
+     "candidates": null
+    }
+   ]
+  },
+  "埃德森": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "曼城",
+     "lg": "EPL",
+     "pos": "GK",
+     "age": 32,
+     "candidates": [
+      "Ederson/Goalkeeper/32",
+      "Stefan Ortega/Goalkeeper/33"
+     ]
+    },
+    {
+     "club": "亚特兰大",
+     "lg": "SERIE_A",
+     "pos": "CM",
+     "age": 26,
+     "candidates": [
+      "Éderson/Midfield - Central Midfield/27"
+     ]
+    }
+   ]
+  },
+  "埃米利阿诺·马丁内斯": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "阿斯顿维拉",
+     "lg": "EPL",
+     "pos": "GK",
+     "age": 33,
+     "candidates": [
+      "Emiliano Martínez/Goalkeeper/33"
+     ]
+    },
+    {
+     "club": "帕尔梅拉斯",
+     "lg": "BRA",
+     "pos": "CDM",
+     "age": 26,
+     "candidates": [
+      "Emiliano Martínez/Midfield - Defensive Midfield/26"
+     ]
+    }
+   ]
+  },
+  "埃里克": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "神户胜利船",
+     "lg": "J1",
+     "pos": "RW",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "塞阿拉",
+     "lg": "BRA2",
+     "pos": "LB",
+     "age": 25,
+     "candidates": null
+    },
+    {
+     "club": "艾因",
+     "lg": "UAE",
+     "pos": "LB",
+     "age": 25,
+     "candidates": null
+    }
+   ]
+  },
+  "塞尔吉尼奥": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "北京国安",
+     "lg": "CSL",
+     "pos": "CAM",
+     "age": 31,
+     "candidates": null
+    },
+    {
+     "club": "华斯尔",
+     "lg": "UAE",
+     "pos": "RW",
+     "age": 25,
+     "candidates": null
+    }
+   ]
+  },
+  "塞巴斯蒂安·戈麦斯": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "科里蒂巴",
+     "lg": "BRA2",
+     "pos": "CM",
+     "age": 30,
+     "candidates": [
+      "Sebastián Gómez/Midfield - Central Midfield/30",
+      "Fernando Sobral/Midfield - Central Midfield/31"
+     ]
+    },
+    {
+     "club": "西雅图海湾人",
+     "lg": "MLS",
+     "pos": "CAM",
+     "age": 20,
+     "candidates": [
+      "Sebastian Gomez/Midfield - Attacking Midfield/20"
+     ]
+    }
+   ]
+  },
+  "大卫·阿亚拉": {
+   "verdict": "homonym",
+   "keep": [
+    "迈阿密国际"
+   ],
+   "drop": [
+    "老虎大学"
+   ],
+   "occurrences": [
+    {
+     "club": "迈阿密国际",
+     "lg": "MLS",
+     "pos": "CDM",
+     "age": 23,
+     "candidates": [
+      "David Ruíz/Midfield - Defensive Midfield/22",
+      "David Ayala/Midfield - Defensive Midfield/23",
+      "Yannick Bright/Midfield - Defensive Midfield/24"
+     ]
+    },
+    {
+     "club": "老虎大学",
+     "lg": "LIGA_MX",
+     "pos": "CM",
+     "age": 26,
+     "candidates": []
+    }
+   ],
+   "autoVerdict": "suspicious",
+   "review": {
+    "verdict": "homonym",
+    "current": null,
+    "reason": "两个真实存在的不同球员：迈阿密国际 CDM 23 岁 250 万欧是阿根廷后腰（2002-07-26 生，2026-01-10 从波特兰伐木工转会加盟）；老虎大学 CM 26 岁 4 万欧是另一名同名球员。身价相差 60 倍，位置与年龄均不同，两条均保留。",
+    "evidence": [
+     {
+      "date": "2026-01-10",
+      "source": "https://new.qq.com/rain/a/20260110A00IME00",
+      "note": "迈阿密国际官方从波特兰伐木工签下 23 岁阿根廷中场戴维·阿亚拉"
+     },
+     {
+      "date": "2026-04-06",
+      "source": "https://baike.baidu.com/item/%E6%88%B4%E7%BB%B4%C2%B7%E9%98%BF%E4%BA%9A%E6%8B%89/67199856",
+      "note": "2002-07-26 生，阿根廷，位置后腰，现效力迈阿密国际"
+     }
+    ]
+   }
+  },
+  "大卫·马丁内斯": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "独立",
+     "lg": "ARG",
+     "pos": "CDM",
+     "age": 22,
+     "candidates": [
+      "David Martínez/Midfield - Defensive Midfield/22"
+     ]
+    },
+    {
+     "club": "洛杉矶FC",
+     "lg": "MLS",
+     "pos": "RW",
+     "age": 20,
+     "candidates": [
+      "David Martínez/Attack - Right Winger/20"
+     ]
+    }
+   ]
+  },
+  "奥斯卡·梅伦多": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "上海海港",
+     "lg": "CSL",
+     "pos": "CAM",
+     "age": 29,
+     "candidates": null
+    },
+    {
+     "club": "格拉纳达",
+     "lg": "ESP2",
+     "pos": "CAM",
+     "age": 28,
+     "candidates": null
+    }
+   ]
+  },
+  "威尔逊·马纳法": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "上海申花",
+     "lg": "CSL",
+     "pos": "RB",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "格拉纳达",
+     "lg": "ESP2",
+     "pos": "RB",
+     "age": 31,
+     "candidates": null
+    }
+   ]
+  },
+  "安德烈·阿马罗": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "吉马良斯",
+     "lg": "LIGA_PT",
+     "pos": "CB",
+     "age": 23,
+     "candidates": null
+    },
+    {
+     "club": "赖扬",
+     "lg": "QAT",
+     "pos": "CB",
+     "age": 24,
+     "candidates": null
+    }
+   ]
+  },
+  "尼古拉斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "无锡吴钩",
+     "lg": "CL1",
+     "pos": "LW",
+     "age": 33,
+     "candidates": null
+    },
+    {
+     "club": "比萨",
+     "lg": "ITA2",
+     "pos": "GK",
+     "age": 38,
+     "candidates": null
+    },
+    {
+     "club": "塞阿拉",
+     "lg": "BRA2",
+     "pos": "LB",
+     "age": 29,
+     "candidates": null
+    }
+   ]
+  },
+  "巴勃罗": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "西汉姆联",
+     "lg": "EPL",
+     "pos": "ST",
+     "age": 22,
+     "candidates": null
+    },
+    {
+     "club": "累西腓体育",
+     "lg": "BRA2",
+     "pos": "ST",
+     "age": 34,
+     "candidates": null
+    }
+   ]
+  },
+  "布鲁诺": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "塞阿拉",
+     "lg": "BRA2",
+     "pos": "GK",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "杰济拉",
+     "lg": "UAE",
+     "pos": "ST",
+     "age": 25,
+     "candidates": null
+    }
+   ]
+  },
+  "布鲁诺·恩里克": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "弗拉门戈",
+     "lg": "BRA",
+     "pos": "ST",
+     "age": 35,
+     "candidates": [
+      "Bruno Henrique/Attack - Centre-Forward/35"
+     ]
+    },
+    {
+     "club": "巴西国际",
+     "lg": "BRA",
+     "pos": "CM",
+     "age": 36,
+     "candidates": [
+      "Bruno Henrique/Midfield - Central Midfield/36"
+     ]
+    }
+   ]
+  },
+  "帕特里克": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "拉齐奥",
+     "lg": "SERIE_A",
+     "pos": "CB",
+     "age": 33,
+     "candidates": null
+    },
+    {
+     "club": "累西腓体育",
+     "lg": "BRA2",
+     "pos": "CB",
+     "age": 21,
+     "candidates": null
+    }
+   ]
+  },
+  "托马斯·佩雷斯": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "米内罗竞技",
+     "lg": "BRA",
+     "pos": "CDM",
+     "age": 20,
+     "candidates": [
+      "Tomás Pérez/Midfield - Defensive Midfield/20",
+      "Igor Toledo/Midfield - Defensive Midfield/20"
+     ]
+    },
+    {
+     "club": "竞技俱乐部",
+     "lg": "ARG",
+     "pos": "ST",
+     "age": 20,
+     "candidates": [
+      "Tomás Pérez/Attack - Centre-Forward/20"
+     ]
+    }
+   ]
+  },
+  "查尔斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "吉马良斯",
+     "lg": "LIGA_PT",
+     "pos": "GK",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "维拉诺瓦",
+     "lg": "BRA2",
+     "pos": "CDM",
+     "age": 22,
+     "candidates": null
+    }
+   ]
+  },
+  "热苏斯·安古洛": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "老虎大学",
+     "lg": "LIGA_MX",
+     "pos": "CB",
+     "age": 28,
+     "candidates": [
+      "Joaquim/Defender - Centre-Back/27",
+      "Francisco Reyes/Defender - Centre-Back/27",
+      "Juan José Purata/Defender - Centre-Back/28",
+      "Jesús Angulo/Defender - Centre-Back/28"
+     ]
+    },
+    {
+     "club": "托卢卡",
+     "lg": "LIGA_MX",
+     "pos": "CAM",
+     "age": 29,
+     "candidates": [
+      "Jesús Angulo/Midfield - Attacking Midfield/29",
+      "Sebastián Córdova/Midfield - Attacking Midfield/29"
+     ]
+    }
+   ]
+  },
+  "爱德华多": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "长崎成功丸",
+     "lg": "J2",
+     "pos": "CB",
+     "age": 33,
+     "candidates": [
+      "Ikki Arai/Defender - Centre-Back/32",
+      "Eduardo/Defender - Centre-Back/33",
+      "Kazuki Kushibiki/Defender - Centre-Back/33"
+     ]
+    },
+    {
+     "club": "千叶市原",
+     "lg": "J2",
+     "pos": "CDM",
+     "age": 29,
+     "candidates": [
+      "Eduardo/Midfield - Defensive Midfield/29"
+     ]
+    }
+   ]
+  },
+  "穆罕默德·卡马拉": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "摩纳哥",
+     "lg": "LIGUE_1",
+     "pos": "CDM",
+     "age": 26,
+     "candidates": null
+    },
+    {
+     "club": "萨德",
+     "lg": "QAT",
+     "pos": "CDM",
+     "age": 26,
+     "candidates": null
+    }
+   ]
+  },
+  "米卡埃尔": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "迈阿密国际",
+     "lg": "MLS",
+     "pos": "CB",
+     "age": 25,
+     "candidates": null
+    },
+    {
+     "club": "维拉诺瓦",
+     "lg": "BRA2",
+     "pos": "ST",
+     "age": 27,
+     "candidates": null
+    }
+   ]
+  },
+  "罗穆洛": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "RB莱比锡",
+     "lg": "BUNDESLIGA",
+     "pos": "ST",
+     "age": 24,
+     "candidates": [
+      "Rômulo/Attack - Centre-Forward/24"
+     ]
+    },
+    {
+     "club": "老虎大学",
+     "lg": "LIGA_MX",
+     "pos": "CDM",
+     "age": 26,
+     "candidates": [
+      "César Araújo/Midfield - Defensive Midfield/25",
+      "Rômulo/Midfield - Defensive Midfield/26"
+     ]
+    }
+   ]
+  },
+  "胡安·安东尼奥·罗斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "桑坦德竞技",
+     "lg": "ESP2",
+     "pos": "CB",
+     "age": 30,
+     "candidates": null
+    },
+    {
+     "club": "首尔FC",
+     "lg": "K1",
+     "pos": "CB",
+     "age": 30,
+     "candidates": null
+    }
+   ]
+  },
+  "若昂·佩德罗": {
+   "verdict": "homonym",
+   "keep": [
+    "切尔西",
+    "格雷米奥"
+   ],
+   "drop": [
+    "光州FC"
+   ],
+   "occurrences": [
+    {
+     "club": "切尔西",
+     "lg": "EPL",
+     "pos": "ST",
+     "age": 24,
+     "candidates": [
+      "Liam Delap/Attack - Centre-Forward/23",
+      "João Pedro/Attack - Centre-Forward/24"
+     ]
+    },
+    {
+     "club": "格雷米奥",
+     "lg": "BRA",
+     "pos": "RB",
+     "age": 29,
+     "candidates": [
+      "João Pedro/Defender - Right-Back/29",
+      "Cristian Pavón/Defender - Right-Back/30"
+     ]
+    },
+    {
+     "club": "光州FC",
+     "lg": "K1",
+     "pos": "LB",
+     "age": 23,
+     "candidates": []
+    }
+   ],
+   "autoVerdict": "suspicious",
+   "review": {
+    "verdict": "homonym",
+    "current": null,
+    "reason": "三个真实存在的不同球员，身价相差两个数量级：切尔西 ST 24 岁 8000 万欧（英超前锋）、格雷米奥 RB 29 岁 150 万欧（巴西右后卫）、光州 FC LB 23 岁 30 万欧（João Pedro Reginaldo，2003-03-14，光州 17 号后卫）。三条均保留。",
+    "evidence": [
+     {
+      "date": "2026-07-03",
+      "source": "http://www.kleagueunited.com/2026/07/2026-k-league-1-round-16-preview.html",
+      "note": "Gwangju signed Brazilian centre-back João Pedro"
+     },
+     {
+      "date": "2026-11-18",
+      "source": "https://sports.163.com/caipiao/player/football/1422706",
+      "note": "João Pedro Reginaldo，23 岁，2003-03-14，效力光州 FC，17 号后卫，2026 赛季出场 19 次"
+     }
+    ]
+   }
+  },
+  "若昂·卡洛斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "广东广州豹",
+     "lg": "CL1",
+     "pos": "ST",
+     "age": 31,
+     "candidates": null
+    },
+    {
+     "club": "诺瓦里桑蒂诺",
+     "lg": "BRA2",
+     "pos": "ST",
+     "age": 31,
+     "candidates": null
+    }
+   ]
+  },
+  "若昂·帕乌洛": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "桑托斯",
+     "lg": "BRA",
+     "pos": "GK",
+     "age": 31,
+     "candidates": [
+      "João Paulo/Goalkeeper/31"
+     ]
+    },
+    {
+     "club": "沙佩科恩斯",
+     "lg": "BRA2",
+     "pos": "CB",
+     "age": 29,
+     "candidates": [
+      "Victor Caetano/Defender - Centre-Back/28",
+      "João Paulo/Defender - Centre-Back/29",
+      "Bruno Leonardo/Defender - Centre-Back/30"
+     ]
+    }
+   ]
+  },
+  "若昂·维克托": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "塞阿拉",
+     "lg": "BRA2",
+     "pos": "LW",
+     "age": 22,
+     "candidates": null
+    },
+    {
+     "club": "磐田喜悦",
+     "lg": "J2",
+     "pos": "ST",
+     "age": 27,
+     "candidates": null
+    },
+    {
+     "club": "大田韩亚市民",
+     "lg": "K1",
+     "pos": "RW",
+     "age": 26,
+     "candidates": null
+    }
+   ]
+  },
+  "若昂·莫雷拉": {
+   "verdict": "unverified",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "圣保罗",
+     "lg": "BRA",
+     "pos": "RB",
+     "age": 22,
+     "candidates": null
+    },
+    {
+     "club": "纳斯尔",
+     "lg": "UAE",
+     "pos": "RB",
+     "age": 22,
+     "candidates": null
+    }
+   ],
+   "autoVerdict": "unresolved",
+   "review": {
+    "verdict": "unverified",
+    "current": null,
+    "reason": "指纹完全相同（RB 22 岁 100 万欧），高度疑似同一条记录被复制到两队。圣保罗 2026-07-28 确实把若昂·莫雷拉卖到阿联酋，但公开报道的去向是迪拜胜利（Al-Wasl，游戏内译名「华斯尔」），而游戏记录写在纳斯尔（Al-Nasr）。需核实是队名映射错误还是纳斯尔另有其人。",
+    "evidence": [
+     {
+      "date": "2026-11-09",
+      "source": "https://m.dongqiudi.com/zhanbao/zhuanhui/qiudui/50000222",
+      "note": "圣保罗转会记录：07-28 若昂-莫雷拉 迪拜胜利（Al-Wasl）"
+     }
+    ]
+   }
+  },
+  "若昂·阿尔维斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "弗拉门戈",
+     "lg": "BRA",
+     "pos": "CM",
+     "age": 21,
+     "candidates": null
+    },
+    {
+     "club": "华斯尔",
+     "lg": "UAE",
+     "pos": "CM",
+     "age": 21,
+     "candidates": null
+    }
+   ]
+  },
+  "费利佩·席尔瓦": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "成都蓉城",
+     "lg": "CSL",
+     "pos": "ST",
+     "age": 34,
+     "candidates": null
+    },
+    {
+     "club": "戈亚斯",
+     "lg": "BRA2",
+     "pos": "CB",
+     "age": 24,
+     "candidates": null
+    }
+   ]
+  },
+  "费利佩·罗德里格斯": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "老虎大学",
+     "lg": "LIGA_MX",
+     "pos": "GK",
+     "age": 37,
+     "candidates": null
+    },
+    {
+     "club": "诺瓦里桑蒂诺",
+     "lg": "BRA2",
+     "pos": "RB",
+     "age": 30,
+     "candidates": null
+    }
+   ]
+  },
+  "路易斯·苏亚雷斯": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "里斯本竞技",
+     "lg": "LIGA_PT",
+     "pos": "ST",
+     "age": 28,
+     "candidates": [
+      "Luis Suárez/Attack - Centre-Forward/28"
+     ]
+    },
+    {
+     "club": "迈阿密国际",
+     "lg": "MLS",
+     "pos": "ST",
+     "age": 39,
+     "candidates": [
+      "Luis Suárez/Attack - Centre-Forward/39"
+     ]
+    }
+   ]
+  },
+  "路易斯·阿尔贝托": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "拉齐奥",
+     "lg": "SERIE_A",
+     "pos": "CAM",
+     "age": 33,
+     "candidates": null
+    },
+    {
+     "club": "沃克拉",
+     "lg": "QAT",
+     "pos": "CAM",
+     "age": 33,
+     "candidates": null
+    }
+   ]
+  },
+  "达尼洛": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "弗拉门戈",
+     "lg": "BRA",
+     "pos": "CB",
+     "age": 34,
+     "candidates": [
+      "Danilo/Defender - Centre-Back/34"
+     ]
+    },
+    {
+     "club": "博塔弗戈",
+     "lg": "BRA",
+     "pos": "CM",
+     "age": 25,
+     "candidates": [
+      "Cristian Medina/Midfield - Central Midfield/24",
+      "Danilo/Midfield - Central Midfield/25"
+     ]
+    }
+   ]
+  },
+  "迭戈·略伦特": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "皇家贝蒂斯",
+     "lg": "LALIGA",
+     "pos": "CB",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "博阿维斯塔",
+     "lg": "LIGA_PT",
+     "pos": "ST",
+     "age": 24,
+     "candidates": null
+    }
+   ]
+  },
+  "金泰焕": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "全北现代",
+     "lg": "K1",
+     "pos": "RB",
+     "age": 36,
+     "candidates": [
+      "Tae-hwan Kim/Defender - Right-Back/36"
+     ]
+    },
+    {
+     "club": "金泉尚武",
+     "lg": "K1",
+     "pos": "RB",
+     "age": 26,
+     "candidates": [
+      "Tae-hwan Kim/Defender - Right-Back/26"
+     ]
+    }
+   ]
+  },
+  "金泰贤": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "鹿岛鹿角",
+     "lg": "J1",
+     "pos": "CB",
+     "age": 26,
+     "candidates": [
+      "Tae-hyeon Kim/Defender - Centre-Back/25",
+      "Ikuma Sekigawa/Defender - Centre-Back/25"
+     ]
+    },
+    {
+     "club": "全北现代",
+     "lg": "K1",
+     "pos": "LB",
+     "age": 29,
+     "candidates": [
+      "Tae-hyeon Kim/Defender - Left-Back/29"
+     ]
+    }
+   ]
+  },
+  "阿兰·弗兰科": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "圣保罗",
+     "lg": "BRA",
+     "pos": "CB",
+     "age": 29,
+     "candidates": [
+      "Alan Franco/Defender - Centre-Back/29",
+      "Sabino/Defender - Centre-Back/29"
+     ]
+    },
+    {
+     "club": "米内罗竞技",
+     "lg": "BRA",
+     "pos": "CM",
+     "age": 27,
+     "candidates": [
+      "Alan Franco/Midfield - Central Midfield/27",
+      "Maycon/Midfield - Central Midfield/28"
+     ]
+    }
+   ]
+  },
+  "阿利安": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "帕尔梅拉斯",
+     "lg": "BRA",
+     "pos": "RW",
+     "age": 22,
+     "candidates": [
+      "Allan/Attack - Right Winger/22"
+     ]
+    },
+    {
+     "club": "科林蒂安",
+     "lg": "BRA",
+     "pos": "CDM",
+     "age": 29,
+     "candidates": [
+      "Raniele/Midfield - Defensive Midfield/29",
+      "Allan/Midfield - Defensive Midfield/29",
+      "Charles/Midfield - Defensive Midfield/30"
+     ]
+    }
+   ]
+  },
+  "阿尔图尔": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "勒沃库森",
+     "lg": "BUNDESLIGA",
+     "pos": "RB",
+     "age": 23,
+     "candidates": [
+      "Arthur/Defender - Right-Back/23"
+     ]
+    },
+    {
+     "club": "圣保罗",
+     "lg": "BRA",
+     "pos": "RW",
+     "age": 28,
+     "candidates": [
+      "Artur/Attack - Right Winger/28"
+     ]
+    }
+   ]
+  },
+  "马尔康": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "蔚山HD",
+     "lg": "K1",
+     "pos": "ST",
+     "age": 32,
+     "candidates": null
+    },
+    {
+     "club": "杰济拉",
+     "lg": "UAE",
+     "pos": "RW",
+     "age": 29,
+     "candidates": null
+    }
+   ]
+  },
+  "马特乌斯·佩雷拉": {
+   "verdict": "needReview",
+   "occurrences": [
+    {
+     "club": "科林蒂安",
+     "lg": "BRA",
+     "pos": "CM",
+     "age": 28,
+     "candidates": [
+      "Matheus Pereira/Midfield - Central Midfield/28"
+     ]
+    },
+    {
+     "club": "多伦多FC",
+     "lg": "MLS",
+     "pos": "LB",
+     "age": 25,
+     "candidates": [
+      "Matheus Pereira/Defender - Left-Back/25"
+     ]
+    }
+   ]
+  },
+  "马里乌斯·马林": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "比萨",
+     "lg": "ITA2",
+     "pos": "CDM",
+     "age": 27,
+     "candidates": null
+    },
+    {
+     "club": "纳斯尔",
+     "lg": "UAE",
+     "pos": "CDM",
+     "age": 28,
+     "candidates": null
+    }
+   ]
+  },
+  "马马杜·库利巴利": {
+   "verdict": "unresolved",
+   "why": "涉及未覆盖俱乐部",
+   "occurrences": [
+    {
+     "club": "摩纳哥",
+     "lg": "LIGUE_1",
+     "pos": "CM",
+     "age": 22,
+     "candidates": null
+    },
+    {
+     "club": "杰济拉",
+     "lg": "UAE",
+     "pos": "CDM",
+     "age": 23,
+     "candidates": null
+    }
+   ]
+  }
+ }
+}

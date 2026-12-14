@@ -8,6 +8,10 @@ V2.6.3 数据装配脚本：把德转最新采集数据（build/data/new_*.json�
 """
 import re, json, sys, io
 
+# ⚠️ 废弃警告：本脚本无预览、无备份，直接就地改写主 HTML，且数据源是 V2.6.3 之前的旧快照。
+# V2.7 数据管线重建后由 build/data/ 下的统一入口取代，已阻止执行。
+sys.exit(" apply_tm_data.py 已废弃：无预览无备份就地改写主 HTML；数据管线重建后请改用 build/data/ 统一入口。")
+
 HTML = 'football-career-simulator.html'
 DATA = 'build/data/'
 

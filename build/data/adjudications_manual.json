@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "purpose": "人工复核记录，覆盖 build_snapshot_intl.mjs 的自动裁决（自动规则已实测会误判）",
+    "reviewDate": "2026-12-11",
+    "method": "对每组跨队重名用公开报道核实真实归属；无法核实的标 unverified，不做任何删除",
+    "verdicts": {
+      "duplicate": "同一位置+同一年龄+同一身价出现在两个俱乐部 —— 同一条记录被复制到两队，是真正的数据 bug",
+      "stale": "该队记录已过期（球员已退役或已离队）",
+      "homonym": "同名不同人（身价不同、位置或年龄不同），均为真实存在的球员，保留",
+      "unverified": "未找到证据，需继续查"
+    },
+    "finding": "游戏快照标称 2026-07-06，但马丁内利（2026-09-04 转会）与里奥斯（2026-09-02 租借）的数据已在库中，说明实际采集时点不早于 2026-09-04，快照日期标注偏早。",
+    "fingerprint": "判据是静态指纹：同姓名 + 同位置 + 同年龄 + 同身价出现在两个俱乐部。全库 61 组跨队重名里有 5 组指纹完全相同（马丁内利、梅特、里奥斯、多内利、莫雷拉），其中 2 组在德转 dump 未覆盖的 UAE 联赛，自动裁决对它们完全失效 —— 静态指纹不依赖 dump，是独立判据。"
+  },
+  "names": {
+    "加布里埃尔·马丁内利": {
+      "verdict": "duplicate",
+      "current": "利雅得新月",
+      "reason": "2026-09-04 从阿森纳永久转会利雅得新月，7000 万欧固定、签约四年至 2030。两队记录的位置/年龄/身价完全相同（LW 25 岁 4500 万欧），是同一条记录被复制到两队。",
+      "evidence": [
+        { "date": "2026-09-04", "source": "https://sports.sina.cn/2026-09-04/detail-iniqriie6366666.d.html", "note": "利雅得新月官方宣布签约完成，7000 万欧固定无浮动" },
+        { "date": "2026-09-03", "source": "https://www.theguardian.com/football/transfer-window", "note": "Gabriel Martinelli leaves Arsenal for Al-Hilal in £60m deal" }
+      ]
+    },
+    "理查德·里奥斯": {
+      "verdict": "duplicate",
+      "current": "吉达联合",
+      "reason": "2026-09-02 本菲卡官宣租借至吉达联合（阿尔伊蒂哈德），租期一个赛季至 2026-27 结束，母队仍为本菲卡。两队记录的位置/年龄/身价完全相同（CDM 26 岁 2500 万欧），是同一条记录被复制到两队。",
+      "evidence": [
+        { "date": "2026-09-03", "source": "https://m.163.com/dy/article/L5T51H300549BAP0.html", "note": "本菲卡官方宣布与吉达联合就里奥斯租借达成协议，租期一个赛季" },
+        { "date": "2026-09-28", "source": "https://baike.baidu.com/item/%E9%87%8C%E5%8D%A1%E5%A4%9A%C2%B7%E9%87%8C%E5%A5%A5%E6%96%AF/69224651", "note": "2026 年 9 月 2 日租借至伊蒂哈德，2025-26 赛季代表本菲卡出战 45 场" }
+      ]
+    },
+    "卡德尔·梅特": {
+      "verdict": "duplicate",
+      "current": "利雅得新月",
+      "reason": "2026-02-01 从雷恩永久转会利雅得新月，3000 万欧固定 + 300 万浮动，签约三年半至 2029-06。两队记录的位置/年龄/身价完全相同（ST 18 岁 1800 万欧），是同一条记录被复制到两队；雷恩那条是转会前的过期记录。",
+      "evidence": [
+        { "date": "2026-06-04", "source": "https://www.transfermarkt.com/kader-meite/profil/spieler/1141560", "note": "Current club Al-Hilal SFC，Joined 01/02/2026，Contract expires 30/06/2029" },
+        { "date": "2026-02-02", "source": "https://k.sina.com.cn/article_2747143811_a3be1683040019yw2.html", "note": "利雅得新月签下 18 岁雷恩前锋梅特，转会费 3000 万欧" }
+      ]
+    },
+    "若昂·佩德罗": {
+      "verdict": "homonym",
+      "current": null,
+      "reason": "三个真实存在的不同球员，身价相差两个数量级：切尔西 ST 24 岁 8000 万欧（英超前锋）、格雷米奥 RB 29 岁 150 万欧（巴西右后卫）、光州 FC LB 23 岁 30 万欧（João Pedro Reginaldo，2003-03-14，光州 17 号后卫）。三条均保留。",
+      "evidence": [
+        { "date": "2026-07-03", "source": "http://www.kleagueunited.com/2026/07/2026-k-league-1-round-16-preview.html", "note": "Gwangju signed Brazilian centre-back João Pedro" },
+        { "date": "2026-11-18", "source": "https://sports.163.com/caipiao/player/football/1422706", "note": "João Pedro Reginaldo，23 岁，2003-03-14，效力光州 FC，17 号后卫，2026 赛季出场 19 次" }
+      ]
+    },
+    "大卫·阿亚拉": {
+      "verdict": "homonym",
+      "current": null,
+      "reason": "两个真实存在的不同球员：迈阿密国际 CDM 23 岁 250 万欧是阿根廷后腰（2002-07-26 生，2026-01-10 从波特兰伐木工转会加盟）；老虎大学 CM 26 岁 4 万欧是另一名同名球员。身价相差 60 倍，位置与年龄均不同，两条均保留。",
+      "evidence": [
+        { "date": "2026-01-10", "source": "https://new.qq.com/rain/a/20260110A00IME00", "note": "迈阿密国际官方从波特兰伐木工签下 23 岁阿根廷中场戴维·阿亚拉" },
+        { "date": "2026-04-06", "source": "https://baike.baidu.com/item/%E6%88%B4%E7%BB%B4%C2%B7%E9%98%BF%E4%BA%9A%E6%8B%89/67199856", "note": "2002-07-26 生，阿根廷，位置后腰，现效力迈阿密国际" }
+      ]
+    },
+    "奥斯卡": {
+      "verdict": "stale",
+      "current": null,
+      "staleClubs": ["圣保罗"],
+      "reason": "两条记录是不同的人。圣保罗 CAM 34 岁 750 万欧是巴西前国脚奥斯卡（1991 年生，2024-12 从上海海港自由转会圣保罗），但他已于 2026-04-04 退役，圣保罗那条是过期记录。布赖代合作 CM 28 岁 600 万欧是另一名同名球员，未找到其为该队效力的证据。",
+      "evidence": [
+        { "date": "2026-11-09", "source": "https://m.dongqiudi.com/zhanbao/zhuanhui/qiudui/50000222", "note": "圣保罗转会记录：2026 年其他时间离队 04-04 奥斯卡 退役" },
+        { "date": "2024-12-25", "source": "https://new.qq.com/rain/a/20241225A08KJH00", "note": "圣保罗官方宣布奥斯卡加盟，签约 3 年至 2027-12-31" }
+      ]
+    },
+    "伊塔洛·巴尔加斯": {
+      "verdict": "unverified",
+      "current": null,
+      "reason": "两条记录身价不同（沙佩科恩斯 100 万欧 vs 全北现代 60 万欧），不可能是同一条记录复制。沙佩科恩斯那条与德转 dump 一致（Italo Vargas，Attack - Left Winger，23 岁）。全北现代那条在全北 2026 赛季公开转会名单中查无此人，需继续核实。",
+      "evidence": [
+        { "date": "2025-12-26", "source": "https://en.wikipedia.org/wiki/2026_Jeonbuk_Hyundai_Motors_season", "note": "2026 全北现代赛季引援名单中未见 Italo Vargas" }
+      ]
+    },
+    "马特乌斯·多内利": {
+      "verdict": "duplicate",
+      "current": "沙巴布阿赫利",
+      "reason": "指纹完全相同（GK 24 岁 100 万欧），是同一条记录被复制到两队。德转 Shabab Al-Ahli 合同页与 FotMob 2026-08-28 首发均确认其已在迪拜青年国民；科林蒂安那条是转会前的过期记录。自动裁决无法发现此条 —— UAE 联赛不在德转 dump 覆盖范围内。",
+      "evidence": [
+        { "date": "2026-08-28", "source": "https://www.fotmob.com/en-GB/matches/al-wasl-vs-shabab-al-ahli-dubai-fc/9kwm998", "note": "Shabab Al-Ahli 首发阵容含 33 号 Matheus Donelli（门将）" },
+        { "date": "2026-10-23", "source": "https://www.transfermarkt.com/shabab-al-ahli-club/berateruebersicht/verein/60529/plus//sort/spieler#1", "note": "Shabab Al-Ahli 合同页列出 33 Matheus Donelli，门将，合同至 2026-12-31" }
+      ]
+    },
+    "若昂·莫雷拉": {
+      "verdict": "unverified",
+      "current": null,
+      "reason": "指纹完全相同（RB 22 岁 100 万欧），高度疑似同一条记录被复制到两队。圣保罗 2026-07-28 确实把若昂·莫雷拉卖到阿联酋，但公开报道的去向是迪拜胜利（Al-Wasl，游戏内译名「华斯尔」），而游戏记录写在纳斯尔（Al-Nasr）。需核实是队名映射错误还是纳斯尔另有其人。",
+      "evidence": [
+        { "date": "2026-11-09", "source": "https://m.dongqiudi.com/zhanbao/zhuanhui/qiudui/50000222", "note": "圣保罗转会记录：07-28 若昂-莫雷拉 迪拜胜利（Al-Wasl）" }
+      ]
+    }
+  }
+}

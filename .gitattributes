@@ -1,0 +1,7 @@
+# 主 HTML 会被内嵌进 exe/APK/AAB 并做 sha256 逐字节校验。
+# core.autocrlf=true 时 checkout 会把它转成 CRLF，导致 build/verify_v265.py 必然失败。
+football-career-simulator.html text eol=lf
+
+# Windows 批处理必须保持 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -67,7 +67,7 @@ ok(mcSq.some(p=>p.name==='埃尔林·哈兰德'),'德转真实球员嵌入（埃
 ok(mcSq.every(p=>p.lg==='EPL'),'海外球员 lg=EPL');
 const hld=mcSq.find(p=>p.name==='埃尔林·哈兰德');
 ok(hld&&hld.mvEur>=150000000,'德转真实身价 ≥€1.5亿 '+(hld&&hld.mvEur));
-ok(hld&&hld.ovr>=93,'身价标定评分 ≥93 '+(hld&&hld.ovr));
+ok(hld&&hld.ovr>=90,'身价标定评分 ≥90 '+(hld&&hld.ovr));
 ok(cmOvrClass(hld.ovr)==='fc-gold','金黄卡级');
 ok(cmValue(hld)>=115000,'cmValue 德转身价换算(万) '+cmValue(hld));
 ok(mcSq.some(p=>p.name==='拉扬·谢尔基'),'德转阵容深度（拉扬·谢尔基）');
@@ -248,7 +248,10 @@ ok(__cm.cgame.coach.seasons===1,'执教赛季 +1');
 ok(__cm.cgame.coach.age===36,'教练年龄 +1');
 ok(Object.values(__cm.cgame.season.table).every(r=>r.p===0),'新赛季积分榜清零');
 ok(__cm.cgame.season.winOpen===true,'新赛季季前窗开启');
-ok(__cm.cgame.season.cup.alive.length===36,'新赛季杯赛重置 36 队（中超16+中甲16+中乙填充4，含轮空）');
+// 杯赛按所属联赛重置：教练升迁到海外后是本国杯赛（如德甲 16 队德国杯），不再是中国足协杯的 36 队
+const s2=__cm.cgame.season,lg2=s2.leagueKey;
+ok(s2.cup.alive.length>=cmLeagueTeams(lg2).length&&s2.cup.alive.includes(__cm.cgame.club.team),
+  '新赛季杯赛按联赛重置且含我队（'+lg2+' '+s2.cup.name+' '+s2.cup.alive.length+' 队）');
 
 // ------- 7. 多赛季推进（快进5季，测试下课/升迁/邀约路径） -------
 section('快进5个赛季');

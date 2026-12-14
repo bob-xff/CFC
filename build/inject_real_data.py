@@ -12,6 +12,11 @@
 """
 import json, io, os, re, sys, shutil, tempfile, collections
 
+# ⚠️ 废弃警告：本脚本的数据源 build/real_db.json + build/real_pool.json 是 V2.6.3 之前的旧快照，
+# 执行 --apply 会撤销 V2.6.3 的队名修正（水原三星/大邱FC→金泉尚武/大田韩亚市民，乌姆沙拉尔→阿拉比）。
+# V2.7 数据管线重建后由 build/data/ 下的统一入口取代，已阻止执行。
+sys.exit(" inject_real_data.py 已废弃：数据源是旧快照，--apply 会撤销 V2.6.3 队名修正；请改用 build/data/ 统一入口。")
+
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(BASE, 'build')
 TARGET = os.path.join(BASE, 'football-career-simulator.html')
