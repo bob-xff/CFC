@@ -9,10 +9,14 @@ const skipData = process.argv.includes('--no-data');
 
 const DATA_GATE = { name: '数据校验', cmd: process.execPath, args: ['build/validate_data.mjs', 'football-career-simulator.html'] };
 const JOBS = [
+  { name: '设计变量', cmd: process.execPath, args: ['build/check_tokens.js'] },
+  { name: '双模式存档状态', cmd: process.execPath, args: ['build/tests/v3_save_test.js'] },
+  { name: '球员专训', cmd: process.execPath, args: ['build/tests/v3_player_test.js'] },
+  { name: '教练承诺与转会', cmd: process.execPath, args: ['build/tests/v3_coach_test.js'] },
   { name: '静态检查', cmd: process.execPath, args: ['build/check.js'] },
   { name: '世界杯主线', cmd: process.execPath, args: ['build/tests/wc_path_test.js'] },
   { name: '存档迁移', cmd: process.execPath, args: ['build/tests/save_migration_test.js'] },
-  { name: '真实存档回归', cmd: process.execPath, args: ['build/tests/save_regression_test.js'], knownFail: '缺 build/tests/fixtures/saves/{player,coach}/*.json 真实存档样本，V2.7-6「历史存档逐个读入不崩」验收项尚未执行' },
+  { name: '真实存档回归', cmd: process.execPath, args: ['build/tests/save_regression_test.js'] },
   { name: '球员池拆分', cmd: process.execPath, args: ['build/tests/pool_split_test.js'] },
   { name: '教练赛季', cmd: process.execPath, args: ['build/tests/coach_season_test.js'] },
   { name: '整季不变量', cmd: process.execPath, args: ['build/tests/season_invariant_test.js'] },
@@ -20,7 +24,7 @@ const JOBS = [
   { name: '基线回归', cmd: process.execPath, args: ['build/_rv3/_baseline_test.js'] },
   { name: '教练世界', cmd: process.execPath, args: ['build/_rv3/cm_world_test.js'] },
   { name: '球员完善', cmd: process.execPath, args: ['build/_rv3/player_polish_test.js'] },
-  { name: '头像缺陷', cmd: process.execPath, args: ['build/_rv3/verify_portrait_bugs.js'], knownFail: 'V2.6.5 遗留失败项，待 S-10 收编修复' }
+  { name: '竖屏适配', cmd: process.execPath, args: ['build/_rv3/verify_portrait_bugs.js'] }
 ];
 
 const results = [];
@@ -50,6 +54,7 @@ results.forEach(r => {
   else { tag = 'FAIL'; hardFail++; }
   const stat = r.passed === null ? '' : ` (${r.passed} 通过 / ${r.failed} 失败)`;
   console.log(`[${tag}] ${r.name}${stat}`);
+  if (r.code !== 0) console.error(r.tail);
   if (r.knownFail && r.code !== 0) console.log(`         └ ${r.knownFail}`);
 });
 console.log('==========================================');

@@ -2,7 +2,8 @@ apply plugin: 'com.android.application'
 
 // 签名配置：keystore.properties 存在时启用正式签名（文件不入库，需自行备份）
 def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file("keystore.properties")
+def signingRoot = rootProject.file(providers.gradleProperty("cfcSigningRoot").getOrElse("."))
+def keystorePropertiesFile = new File(signingRoot, "keystore.properties")
 def hasReleaseSigning = keystorePropertiesFile.exists()
 if (hasReleaseSigning) {
     keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
@@ -15,8 +16,8 @@ android {
         applicationId "com.cfc.footballsim"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 246
-        versionName "2.7"
+        versionCode 300
+        versionName "3.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -27,7 +28,8 @@ android {
     signingConfigs {
         if (hasReleaseSigning) {
             release {
-                storeFile file(keystoreProperties['storeFile'])
+                def keyFile = new File(keystoreProperties['storeFile'])
+                storeFile keyFile.isAbsolute() ? keyFile : new File(new File(signingRoot, "app"), keyFile.path)
                 storePassword keystoreProperties['storePassword']
                 keyAlias keystoreProperties['keyAlias']
                 keyPassword keystoreProperties['keyPassword']

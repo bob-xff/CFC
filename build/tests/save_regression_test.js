@@ -4,7 +4,7 @@
 //
 // 放样本：浏览器 DevTools → Application → Local Storage → 复制 fcs_save_<槽> 或
 // fcs_coach_save_<槽> 的值，存成 .json 放进对应目录即可，无需任何转换。
-// 无样本时本脚本以退出码 1 结束，由 run_all.js 标为 KNOWN-FAIL 提示「这项验收尚未执行」。
+// 两种模式均须提供旧版浏览器生成的样本，缺一即失败。
 //
 // 覆盖边界（已用变异测试核对）：读档链路的 JS 逻辑是否抛异常、迁移是否被接受、结构是否补全、
 // 关键字段是否有限数。**不覆盖**界面渲染结果 —— 本环境用 DOM stub，深层渲染分支拿不到真实元素，
@@ -134,7 +134,7 @@ function parseFixture(file) {
 const playerFiles = listFixtures('player');
 const coachFiles = listFixtures('coach');
 
-if (!playerFiles.length && !coachFiles.length) {
+if (!playerFiles.length || !coachFiles.length) {
   console.log('== 缺少真实存档样本');
   console.log('  未找到 build/tests/fixtures/saves/{player,coach}/*.json');
   console.log('  本项验收（V2.7-6：历史版本真实存档逐个读入不崩）尚未执行。');

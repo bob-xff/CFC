@@ -1,151 +1,71 @@
-# CFC 足球职业生涯模拟器
+# CFC 足球职业生涯模拟器 · V3.0.0
 
-> 中国足球题材的单机职业生涯模拟器 —— 一份 HTML + 一份野心
+一款以中国足球为起点的离线单人生涯游戏。选择成为球员或教练，每种身份各有三个本机存档槽。
 
-## 项目简介
+| 身份 | 第一天 | 赛季中 | 季末 |
+| --- | --- | --- | --- |
+| 球员 | 16 岁加入 U17，按位置选择专训 | 决定关键球打法，处理剧情和转会，争取国家队席位 | 查看出场、专精、荣誉与晋升 |
+| 教练 | 挑选合同，接手球队，选择董事会承诺 | 比较三种策略，调整首发和替补，临场指挥、续约、引援 | 结算声望、留任预算和下一份邀约 |
 
-一款单文件 HTML 足球生涯模拟游戏。**16 岁**从俱乐部 U17 梯队起步，走完
-U19 → U21 预备队 → 一线队 → 留洋欧洲 → 国家队的完整阶梯，赶上一个真实的世界杯周期：
-2027 亚洲杯(沙特) · 2028 洛杉矶奥运会 · 2027-2033 世预赛 ·
-2030 世界杯(西葡摩) · 2034 世界杯(沙特)。
+[查看 V3.0.0 方案、旧版问题、规则与兼容说明](V3.0.0.md)
 
-最终目标：成就一条史无前例的中国巨星之路（金球奖 / 欧冠 / 世界杯）。
+## 开始游戏
 
-### 双模式
+- 浏览器版下载仓库并解压，保留 `assets` 目录，直接打开 `football-career-simulator.html`。音乐和主题按钮在首页右上角。
+- Windows 发行包运行 `CFC足球职业生涯模拟器.exe`。源码也可以用安装了 pywebview 的 Python 运行 `game_window.py`。
+- Android 安装签名 APK。覆盖更新需要同包名、同签名。AAB 供应用商店分发。二进制文件按仓库惯例单独打包。
 
-| 模式 | 视角 | 核心玩法 |
-|------|------|----------|
-| **球员模式** | 第一人称球员 | 训练、比赛、剧情抉择、续约谈判、留洋、转会 |
-| **教练模式** | 第一人称主帅 | 引援球探、阵型战术、续约合同、升降级、欧冠亚冠 |
+进入主页后选“新建球员”或“新建教练”。选定存档槽后会自动保存。按 Esc 或安卓返回键可退回上一级。浏览器、窗口程序和安卓分开存储，换设备不会自动同步。
 
-两个模式**全局状态完全隔离**（`game` vs `cgame`），不互相干扰。
+## 验证
 
-## 多端形态
+Node.js 24 可运行完整回归。检查覆盖游戏脚本语法、设计变量、数据、历史存档迁移、两种生涯、赛季结算和世界杯路径。
 
-| 平台 | 入口 | 文件 |
-|------|------|------|
-| **桌面端 exe** | 双击运行 | `CFC足球职业生涯模拟器.exe`（PyInstaller 单文件包） |
-| **浏览器** | `启动游戏-浏览器版.bat` 或直接打开 | `football-career-simulator.html` |
-| **桌面窗口** | `桌面窗口版.bat`（pywebview 包裹） | `football-career-simulator.html` |
-| **安卓 APK** | 安装即用 | `发布-安卓/CFC足球生涯（测试版）-V*.apk`（Capacitor WebView） |
-
-## 快速开始
-
-```bash
-# 1. 浏览器版（任何现代浏览器）
-open football-career-simulator.html
-
-# 2. 桌面端（Windows）
-双击 CFC足球职业生涯模拟器.exe
-
-# 3. 安卓
-adb install 发布-安卓/CFC足球生涯（测试版）-V*.apk
+```sh
+node build/tests/run_all.js
+node build/cm_smoke_test.js
 ```
 
-## 数据来源
+浏览器测试依赖 `mobile` 中的 puppeteer-core。安装依赖并将环境变量 `CHROME_PATH` 指向本机 Chrome 可执行文件。可选设置 `CFC_SCREENSHOTS` 指定截图目录。
 
-- **球队 / 球员 / 身价**：Transfermarkt（德转）2025/26 赛季最新数据，4 路并行 WebFetch 采集，覆盖 240 支球队 + 5500+ 名真实球员
-- **中文名规范**：日本球员用汉字实名、韩国球员用韩文姓名、外援通行译名（克雷桑/奥斯卡/本泽马）、中国球员全汉字实名
-- **身价单位**：内部以**万欧**为单位，显示走 EA FC 风格 `€X.XK` / `€X.XM`
-
-## 当前版本
-
-**V2.6.5（2026-09-29）** —— 漫画风视觉重构 + 内核强化 + 剧情扩充
-
-主要更新：
-- ✅ **漫画风视觉体系全面重构**：米白斜纹底（#F4F7EC）+ 墨绿粗描边（#2C3A26）+ 金黄主色（#D9A93E）+ 硬投影 + 大圆角；玩家模式与教练模式（--cm-* 令牌）视觉统一
-- ✅ **确定性积分榜模拟**：`simulateLeagueTable` 以赛季种子驱动，赛果可复现、可追溯
-- ✅ **停赛 / 伤停系统**：红牌追加停赛（`suspend`）、伤病缺阵（`injure`）按实际周数扣减出场与产量
-- ✅ **24 项成就系统**：首秀、里程碑、冠军、荣誉全覆盖，生涯面板可追踪
-- ✅ **剧情扩充 14 个新事件**：队长袖标与领袖成长、媒体危机与负面舆情、转会拉锯与经纪人博弈、俱乐部动荡（换帅/保级/易主）、国家队派系与点球心理战、留洋文化冲突深化、告别巡礼
-- ✅ 三路子代理并行 review，P0/P1 问题全部修复
-
-历史版本：见 [CHANGELOG](#changelog)
-
-## 开发与构建
-
-### 环境要求
-- Node.js ≥ 22（用于 JS 语法检查 + 回归测试）
-- Python 3.13+（用于提取/校验 HTML 内嵌脚本）
-- （可选）PyInstaller 6.x（打包 exe）
-- （可选）JDK 17 + Android SDK + Gradle（打包 APK/AAB）
-
-### 回归测试
-
-```bash
-# 提取 HTML 内嵌脚本
-"C:/Users/henfy/.workbuddy/binaries/python/envs/default/Scripts/python.exe" -c "
-import re
-src=open('football-career-simulator.html',encoding='utf-8').read()
-m=re.search(r'<script[^>]*>(.*?)</script>',src,re.S)
-open('build/_syn.js','w',encoding='utf-8').write(m.group(1))"
-
-# 语法检查
-"C:/Users/henfy/.workbuddy/binaries/node/versions/22.22.2-2/node.exe" --check build/_syn.js
-
-# 四套回归（必须全部 0 失败）
-node build/cm_smoke_test.js          # 教练模式冒烟
-node build/_rv3/cm_world_test.js     # 世界生成
-node build/_rv3/player_polish_test.js
-node build/_rv3/_baseline_test.js
+```sh
+npm ci --prefix mobile
+node mobile/tools/v3_browser.cjs
 ```
 
-### 打包发布
+## 构建
 
-```bash
-# 桌面 exe（PyInstaller）
-pyinstaller --noconfirm --onefile --windowed \
-  --name "CFC足球职业生涯模拟器" \
-  --icon "assets/ui/logo.ico" \
-  --add-data "football-career-simulator.html;." \
-  --add-data "assets/logos;assets/logos" \
-  build/cfc_game_app.py
+桌面版使用 Python 3.12、pywebview 和 PyInstaller 6。Android 工程使用 JDK 21、SDK 35 和 Capacitor 7。请将 Gradle 的 JDK 路径设置为本机安装位置。正式包通过本机的 `mobile/android/keystore.properties` 提供签名配置，也可以用 Gradle 参数 `-PcfcSigningRoot` 指向保存该配置和 app 目录的原工程。签名材料不入库。
 
-# 安卓 APK/AAB（Capacitor）
+```powershell
+Set-Location build
+python -m PyInstaller --noconfirm 'CFC足球职业生涯模拟器.spec'
+Copy-Item 'dist/CFC足球职业生涯模拟器.exe' ..
+Set-Location ..
 python mobile/sync.py
-cd mobile/android && ./gradlew assembleRelease bundleRelease
+Set-Location mobile/android
+.\gradlew.bat :app:assembleRelease :app:bundleRelease
+Set-Location ../..
+python build/verify_release.py
 ```
 
-### 内嵌校验
+### 数据与存档
 
-打包后必须验证游戏内嵌 HTML sha256 与主文件一致：
-
-```python
-from PyInstaller.archive.readers import CArchiveReader
-import hashlib
-r = CArchiveReader('CFC足球职业生涯模拟器.exe')
-data = r.extract('football-career-simulator.html')[0] if isinstance(r.extract('football-career-simulator.html'), tuple) else r.extract('football-career-simulator.html')
-h = hashlib.sha256(data).hexdigest()
-assert h == hashlib.sha256(open('football-career-simulator.html','rb').read()).hexdigest()
-```
-
-## 项目结构
-
-```
-CFC2.0/
-├── football-career-simulator.html    # 核心单文件 HTML（约 8800 行）
-├── CFC足球职业生涯模拟器.exe          # 桌面端单文件包（PyInstaller）
-├── 启动游戏-浏览器版.bat
-├── 桌面窗口版.bat
-├── assets/
-│   ├── ui/logo.ico                   # 桌面图标
-│   └── logos/teams/                  # 240 个队徽 PNG（部分球队用文字徽章兜底）
-├── 发布-安卓/                        # 历史 APK/AAB 归档
-│   └── CFC足球生涯（测试版）-V*.{apk,aab}
-├── mobile/                           # Capacitor 安卓工程
-│   ├── www/                          # 同步产物（gitignored）
-│   └── android/                      # Gradle 项目
-├── build/
-│   ├── _rv3/                         # 回归测试脚本（教练模式）
-│   ├── apply_tm_data.py              # 德转数据装配脚本
-│   ├── strip_editor_inject.py        # ZCode 编辑器注入剥离
-│   ├── data/                         # 采集的德转原始数据（JSON）
-│   └── cm_smoke_test.js              # 教练模式冒烟测试
-├── cfc_game_app.py                   # pywebview 入口（用于 exe 打包）
-└── README.md
-```
+`build/data` 包含 V2.7 延续的数据快照、同名裁决和评分标定。队伍、球员和身价使用赛季快照与模拟数据，不实时联网。游戏中的金银铜分档由本作定义。更新数据后运行 `node build/validate_data.mjs football-career-simulator.html`。请勿运行已废弃的旧版重组脚本。
 
 ## CHANGELOG
+
+### V3.0.0 · 双生涯
+
+- 新增双入口、深浅色、手机分步建档与底部导航、桌面双栏比赛日和战术板。
+- 新增 8 条球员专训路线、16 个关键球场景、赛季反馈和跨季专精。
+- 新增三种董事会承诺、赛前策略预估、俱乐部来信、引援可行性排序与续约直达。
+- 修复存档写入失败、串槽、重复转会、赛果重放、工资预算和离队替补。增加两个旧版共四份测试档和浏览器流程测试。
+
+### V2.7 · 数据与测试
+
+- 重建球员数据快照、分拆球员池并校准总评，新增数据验证和赛季回归。
+
 
 ### V2.6.5（2026-09-29）— 漫画风视觉重构 + 内核强化 + 剧情扩充
 - **漫画风视觉体系**：新增 V2.6.5 覆盖层（米白斜纹底 / 墨绿粗描边 / 金黄主色 / 硬投影 / 大圆角），同时适配玩家模式 `:root`、`html[data-theme="light"]`、`html[data-theme="dark"]` 与教练模式 `--cm-*` 令牌；参考《冠军之心：足球生涯》的漫画表达
@@ -197,4 +117,4 @@ CFC2.0/
 ---
 
 **GitHub**: https://github.com/bob-xff/CFC
-**当前最新**: V2.6.5
+**当前最新** V3.0.0

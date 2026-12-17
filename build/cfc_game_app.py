@@ -43,7 +43,9 @@ def main():
         background_color="#05070c",
         js_api=Api(),
     )
-    webview.start()
+    # WebView 的隐私会话会在退出后清空本地存档。不要把用户数据放在单文件解包目录。
+    storage = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "CFC", "WebView")
+    webview.start(private_mode=False, storage_path=storage)
 
 
 if __name__ == "__main__":

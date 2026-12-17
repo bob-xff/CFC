@@ -5,7 +5,7 @@ a = Analysis(
     ['cfc_game_app.py'],
     pathex=[],
     binaries=[],
-    datas=[('../football-career-simulator.html', '.'), ('../assets/logos', 'assets/logos')],
+    datas=[('../football-career-simulator.html', '.'), ('../assets', 'assets')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
