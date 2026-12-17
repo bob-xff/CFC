@@ -1,0 +1,23 @@
+name: 玩法建议
+description: 分享你希望改进的玩法或界面
+title: "[建议] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 关注的部分
+      options:
+        - 球员模式
+        - 教练模式
+        - 界面与设备适配
+        - 数据与存档
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 哪个环节值得改进
+      description: 描述一次具体的游玩经历。你希望当时能做什么选择，选择后有什么影响？
+    validations:
+      required: true

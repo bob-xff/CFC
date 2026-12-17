@@ -1,6 +1,6 @@
 // 统一门禁：静态检查 + 数据校验 + 全部回归测试
 // 用法：node build/tests/run_all.js [--no-data]
-//   --no-data  跳过数据校验（数据门禁在 V2.7 数据管线完成前必然不过，日常迭代可用此开关）
+//   --no-data  仅供本地快速迭代，发布前应执行完整检查
 const { spawnSync } = require('child_process');
 const path = require('path');
 
@@ -38,7 +38,7 @@ function run(job) {
     passed: m ? Number(m[1]) : null,
     failed: m ? Number(m[2]) : null,
     knownFail: job.knownFail || null,
-    tail: out.trim().split('\n').slice(-1)[0] || ''
+    tail: out.trim().split('\n').slice(-25).join('\n') || String(r.error || r.signal || '')
   });
 }
 

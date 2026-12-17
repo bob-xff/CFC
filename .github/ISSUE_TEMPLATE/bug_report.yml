@@ -1,0 +1,47 @@
+name: 游戏问题
+description: 报告卡死、显示异常、比赛结算或存档问题
+title: "[问题] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本
+      placeholder: 例如 V3.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 运行平台
+      options:
+        - Windows 桌面版
+        - Android 安装包
+        - 电脑浏览器
+        - 手机浏览器
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 出现问题的位置
+      options:
+        - 球员模式
+        - 教练模式
+        - 首页、设置或存档
+        - 启动或安装
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何重现
+      description: 请写明设备或浏览器、所在赛季、操作顺序、实际结果和预期结果。涉及存档时请注明新档或旧档。
+      placeholder: 例如，教练模式第二赛季，进入转会窗，点击待续约球员……
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 截图与补充信息
+      description: 界面问题可附截图和屏幕尺寸。请先遮挡个人信息，不要上传私人存档或签名文件。
